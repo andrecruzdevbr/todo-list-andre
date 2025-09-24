@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas do Andre</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-blue-100 min-h-screen text-gray-800">
+
+<div class="max-w-2xl mx-auto mt-12 bg-white shadow-xl p-8 rounded-2xl border border-blue-100">
+    <h1 class="text-3xl font-extrabold text-center text-blue-700 mb-8 tracking-tight drop-shadow">Lista de Tarefas do Andre</h1>
+
+    <div class="mb-8">
+        <h2 class="text-lg font-semibold mb-3 text-blue-600 flex items-center gap-2">
+            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"></path></svg>
+            Adicionar Tarefa
+        </h2>
+        <form method="POST" action="/add" class="flex gap-3">
+            <input type="text" name="tarefa" required placeholder="Digite sua tarefa..."
+                   class="flex-1 border-2 border-blue-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 p-3 rounded-lg transition outline-none shadow-sm bg-blue-50 placeholder-gray-400">
+            <button type="submit" class="bg-gradient-to-r from-green-400 to-green-600 text-white px-6 py-2 rounded-lg font-semibold shadow hover:from-green-500 hover:to-green-700 transition">
+                <span class="hidden sm:inline">Adicionar</span>
+                <span class="sm:hidden">+</span>
+            </button>
+        </form>
+    </div>
+
+    <div>
+        <h2 class="text-lg font-semibold mb-3 text-blue-600 flex items-center gap-2">
+            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
+            Tarefas
+        </h2>
+        <ul class="space-y-4">
+            {% for tarefa in tarefas %}
+                <li class="border border-blue-100 bg-blue-50 p-4 rounded-lg flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 shadow-sm hover:shadow-md transition">
+                    <span class="flex-1 text-base break-words">{{ tarefa.descricao }}</span>
+                    <div class="flex gap-2 flex-shrink-0">
+                        <form method="POST" action="/edit/{{ tarefa.id }}" class="flex gap-1 items-center">
+                            <input type="text" name="nova_tarefa" placeholder="Editar..." required
+                                   class="border border-blue-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 p-1.5 rounded text-sm bg-white transition outline-none w-28 sm:w-36">
+                            <button class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded font-medium text-sm transition" title="Atualizar">
+                                <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6"></path></svg>
+                                <span class="sr-only">Atualizar</span>
+                            </button>
+                        </form>
+                        <form method="POST" action="/delete/{{ tarefa.id }}">
+                            <button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded font-medium text-sm transition" title="Excluir">
+                                <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg>
+                                <span class="sr-only">Excluir</span>
+                            </button>
+                        </form>
+                    </div>
+                </li>
+            {% else %}
+                <li class="text-gray-400 text-center py-8 bg-blue-50 rounded-lg border border-blue-100 shadow-inner">
+                    Nenhuma tarefa adicionada ainda.
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<footer class="mt-12 text-center text-xs text-gray-400">
+    Feito com <span class="text-red-400">♥</span> por Andre
+</footer>
+
+</body>
+</html>
